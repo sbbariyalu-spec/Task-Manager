@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ─── Color Tokens ───────────────────────────── */
+  --color-bg-app: var(--bg-app);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-wash: var(--bg-wash);
+  --color-bg-rail: var(--bg-rail);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-active: var(--border-active);
+
+  --color-accent: var(--clr-accent);
+  --color-accent-hover: var(--clr-accent-hover);
+  --color-accent-muted: var(--clr-accent-muted);
+  --color-accent-green: var(--clr-green);
+  --color-accent-green-muted: var(--clr-green-muted);
+
+  --color-priority-high: var(--priority-high);
+  --color-priority-high-bg: var(--priority-high-bg);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-medium-bg: var(--priority-med-bg);
+  --color-priority-low: var(--priority-low);
+  --color-priority-low-bg: var(--priority-low-bg);
+
+  --color-status-todo: var(--status-todo);
+  --color-status-progress: var(--status-progress);
+  --color-status-done: var(--status-done);
+
+  --color-card-bg: var(--card-bg);
+  --color-card-hover: var(--card-hover);
+
+  /* ─── Layout ───────────────────────────────── */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 56px;
+  --rail-width: 56px;
+  --header-height: 54px;
+
+  /* ─── Animations ───────────────────────────── */
+  --animate-fade-in: fadeIn 0.18s ease-out;
+  --animate-slide-up: slideUp 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── DARK THEME ──────────────────────────────── */
+:root,
+[data-theme='dark'] {
+  --bg-app: #0c0c0e;
+  --bg-primary: #111113;
+  --bg-secondary: #17171a;
+  --bg-surface: #1c1c20;
+  --bg-elevated: #222226;
+  --bg-hover: #28282e;
+  --bg-wash: #2d2d34;
+  --bg-rail: #0f0f11;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+
+  --text-primary: #eeeef0;
+  --text-secondary: #9999a8;
+  --text-tertiary: #66667a;
+  --text-muted: #47475a;
+
+  --border: #242428;
+  --border-strong: #38383f;
+  --border-active: #4e4e5c;
+
+  --clr-accent: #7c5cfc;
+  --clr-accent-hover: #6b4ee8;
+  --clr-accent-muted: rgba(124, 92, 252, 0.12);
+  --clr-green: #4ade80;
+  --clr-green-muted: rgba(74, 222, 128, 0.08);
+
+  --priority-high: #f87171;
+  --priority-high-bg: rgba(248, 113, 113, 0.12);
+  --priority-medium: #fbbf24;
+  --priority-med-bg: rgba(251, 191, 36, 0.12);
+  --priority-low: #4ade80;
+  --priority-low-bg: rgba(74, 222, 128, 0.12);
+
+  --status-todo: #fbbf24;
+  --status-progress: #60a5fa;
+  --status-done: #4ade80;
+
+  --card-bg: #1c1c20;
+  --card-hover: #222226;
+  --card-border: #242428;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 2px rgba(124, 92, 252, 0.25);
+
+  color-scheme: dark;
+}
+
+/* ─── LIGHT THEME ─────────────────────────────── */
+[data-theme='light'] {
+  --bg-app: #f0f0f4;
+  --bg-primary: #f6f6f9;
+  --bg-secondary: #ffffff;
+  --bg-surface: #eeeef3;
+  --bg-elevated: #e6e6ec;
+  --bg-hover: #ededed;
+  --bg-wash: #e2e2e7;
+  --bg-rail: #18181c;
+  --bg-overlay: rgba(0, 0, 0, 0.28);
+
+  --text-primary: #18181b;
+  --text-secondary: #4a4a58;
+  --text-tertiary: #70707e;
+  --text-muted: #9494a8;
+
+  --border: #e0e0e8;
+  --border-strong: #c8c8d4;
+  --border-active: #aaaab4;
+
+  --clr-accent: #6c47f0;
+  --clr-accent-hover: #5b3cd8;
+  --clr-accent-muted: rgba(108, 71, 240, 0.08);
+  --clr-green: #16a34a;
+  --clr-green-muted: rgba(22, 163, 74, 0.08);
+
+  --priority-high: #dc2626;
+  --priority-high-bg: rgba(220, 38, 38, 0.08);
+  --priority-medium: #d97706;
+  --priority-med-bg: rgba(217, 119, 6, 0.08);
+  --priority-low: #16a34a;
+  --priority-low-bg: rgba(22, 163, 74, 0.08);
+
+  --status-todo: #d97706;
+  --status-progress: #2563eb;
+  --status-done: #16a34a;
+
+  --card-bg: #ffffff;
+  --card-hover: #f8f8fb;
+  --card-border: #e4e4ec;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-glow: 0 0 0 2px rgba(108, 71, 240, 0.20);
+
+  color-scheme: light;
+}
+
+/* ─── GLOBAL RESET ────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Typography helpers */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+/* Theme transition */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: background-color 0.3s ease, color 0.2s ease, border-color 0.25s ease !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
